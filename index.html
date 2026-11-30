@@ -1,0 +1,2464 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="stylesheet" href="/style.css">
+  </head>
+
+  <body>
+    <!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LectoFácil — Plataforma de Lectoescritura Accesible</title>
+
+  <style>
+    /* ==========================================================================
+       1. VARIABLES DE DISEÑO (SISTEMA DE COLORES Y TIPOGRAFÍA ACCESIBLE)
+       ========================================================================== */
+    :root {
+      --bg-app: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --text-primary: #0F172A;
+      --text-secondary: #334155;
+      
+      --accent-primary: #1D4ED8;
+      --accent-hover: #1E40AF;
+      --accent-light: #DBEAFE;
+      --gold-bg: #FEF3C7;
+      --gold-border: #B45309;
+      --gold-text: #78350F;
+      --success-bg: #DCFCE7;
+      --success-border: #15803D;
+      --error-bg: #FEE2E2;
+      --error-border: #B91C1C;
+      --border-subtle: #CBD5E1;
+      --focus-ring: #F59E0B;
+
+      --font-main: 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+      --font-size-base: 1.25rem;
+      --font-size-lg: 1.5rem;
+      --font-size-xl: 2rem;
+      --font-size-syllable: 2.5rem;
+      --font-size-word-tile: 1.65rem;
+
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --shadow-card: 0 6px 16px rgba(15, 23, 42, 0.08);
+      --transition-speed: 0.2s ease;
+    }
+
+    /* ==========================================================================
+       2. RESET, ACCESIBILIDAD Y ESTILOS BASE
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-main);
+      font-size: var(--font-size-base);
+      line-height: 1.6;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    :focus-visible {
+      outline: 4px solid var(--focus-ring);
+      outline-offset: 3px;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    /* Enlace rápido para usuarios de teclado */
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 1rem;
+      background-color: var(--accent-primary);
+      color: #FFFFFF;
+      padding: 0.75rem 1.25rem;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      z-index: 1000;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      top: 1rem;
+    }
+
+    /* ==========================================================================
+       3. CABECERA, MARCADOR DE RECOMPENSAS Y NAVEGACIÓN
+       ========================================================================== */
+    .app-header {
+      background-color: var(--bg-card);
+      border-bottom: 3px solid var(--border-subtle);
+      padding: 1.15rem 2rem;
+    }
+
+    .header-container {
+      max-width: 1150px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .header-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand-title {
+      font-size: var(--font-size-lg);
+      font-weight: 800;
+      color: var(--accent-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .rewards-hud {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .stars-counter {
+      background-color: var(--gold-bg);
+      border: 2px solid var(--gold-border);
+      color: var(--gold-text);
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .btn-badges-toggle {
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      border: 2px solid var(--accent-primary);
+      background-color: var(--bg-card);
+      color: var(--accent-primary);
+      cursor: pointer;
+      transition: all var(--transition-speed);
+    }
+
+    .btn-badges-toggle:hover,
+    .btn-badges-toggle[aria-expanded="true"] {
+      background-color: var(--accent-primary);
+      color: #FFFFFF;
+    }
+
+    .module-nav {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding: 0.6rem 1.1rem;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border-subtle);
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all var(--transition-speed);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--accent-primary);
+      background-color: var(--accent-light);
+    }
+
+    .nav-btn[aria-current="page"] {
+      background-color: var(--accent-primary);
+      color: #FFFFFF;
+      border-color: var(--accent-primary);
+    }
+
+    .nav-btn.is-module-done {
+      border-color: var(--success-border);
+    }
+
+    /* ==========================================================================
+       4. PANEL DESPLEGABLE DE INSIGNIAS Y PROGRESO GLOBAL
+       ========================================================================== */
+    .badges-drawer {
+      background-color: var(--bg-card);
+      border: 3px solid var(--gold-border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem 2rem;
+      margin-bottom: 1.75rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .badges-drawer-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .badges-drawer-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .global-progress-wrap {
+      margin-bottom: 1.5rem;
+    }
+
+    .global-progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 0.4rem;
+      color: var(--text-secondary);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 16px;
+      background-color: var(--bg-app);
+      border: 2px solid var(--border-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--success-border);
+      transition: width 0.4s ease;
+    }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .badge-card {
+      padding: 1.1rem;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border-subtle);
+      background-color: var(--bg-app);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.4rem;
+      opacity: 0.65;
+      transition: all var(--transition-speed);
+    }
+
+    .badge-card.is-unlocked {
+      opacity: 1;
+      background-color: var(--gold-bg);
+      border-color: var(--gold-border);
+      box-shadow: 0 4px 10px rgba(180, 83, 9, 0.15);
+    }
+
+    .badge-icon {
+      font-size: 2.5rem;
+      filter: grayscale(100%);
+    }
+
+    .badge-card.is-unlocked .badge-icon {
+      filter: none;
+    }
+
+    .badge-name {
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--text-primary);
+    }
+
+    .badge-desc {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.35;
+    }
+
+    .btn-reset-progress {
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--error-border);
+      background-color: transparent;
+      color: var(--error-border);
+      cursor: pointer;
+    }
+
+    .btn-reset-progress:hover {
+      background-color: var(--error-bg);
+    }
+
+    /* ==========================================================================
+       5. ÁREA PRINCIPAL Y TARJETAS DE MÓDULO
+       ========================================================================== */
+    .main-workspace {
+      flex: 1;
+      width: 100%;
+      max-width: 1150px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+    }
+
+    .learning-card {
+      background-color: var(--bg-card);
+      border: 3px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .module-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.75rem;
+      border-bottom: 2px solid var(--bg-app);
+    }
+
+    .module-title {
+      font-size: var(--font-size-xl);
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .progress-badge {
+      background-color: var(--bg-app);
+      border: 2px solid var(--border-subtle);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+    }
+
+    .instruction-banner {
+      background-color: var(--accent-light);
+      color: var(--text-primary);
+      padding: 1rem 1.25rem;
+      border-radius: var(--radius-md);
+      border-left: 6px solid var(--accent-primary);
+      font-weight: 600;
+      margin-bottom: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .controls-group {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-action {
+      font-family: inherit;
+      font-size: 1.1rem;
+      font-weight: 700;
+      padding: 0.75rem 1.4rem;
+      border-radius: var(--radius-md);
+      border: none;
+      background-color: var(--accent-primary);
+      color: #FFFFFF;
+      cursor: pointer;
+      transition: background-color var(--transition-speed), transform 0.1s ease;
+    }
+
+    .btn-action:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-action:active {
+      transform: scale(0.98);
+    }
+
+    .btn-next {
+      background-color: var(--success-border);
+    }
+
+    .btn-next:hover {
+      background-color: #166534;
+    }
+
+    /* ==========================================================================
+       6. COMPONENTES DE INTERACCIÓN (DRAG & DROP + OPCIÓN MÚLTIPLE)
+       ========================================================================== */
+    .interactive-stage {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .stimulus-box {
+      text-align: center;
+      padding: 1.25rem 2rem;
+      background-color: var(--bg-app);
+      border: 2px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      width: 100%;
+      max-width: 740px;
+    }
+
+    .stimulus-emoji {
+      font-size: 4rem;
+      line-height: 1.2;
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+
+    .stimulus-hint {
+      font-size: 1.2rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .dropzone-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem;
+      width: 100%;
+    }
+
+    .drop-slot {
+      min-width: 120px;
+      min-height: 120px;
+      padding: 0.75rem;
+      border: 3px dashed var(--accent-primary);
+      border-radius: var(--radius-md);
+      background-color: #F8FAFC;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--font-size-syllable);
+      font-weight: 800;
+      color: var(--text-secondary);
+      transition: all var(--transition-speed);
+    }
+
+    .drop-slot.is-word-slot {
+      min-width: 155px;
+      min-height: 92px;
+      padding: 0.5rem 0.75rem;
+      font-size: 1rem;
+    }
+
+    .slot-role-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent-primary);
+      background-color: var(--accent-light);
+      padding: 0.15rem 0.6rem;
+      border-radius: 999px;
+      margin-bottom: 0.25rem;
+    }
+
+    .drop-slot.is-dragover {
+      background-color: var(--accent-light);
+      border-style: solid;
+      transform: scale(1.04);
+    }
+
+    .drop-slot.is-occupied {
+      border-style: solid;
+      border-color: var(--text-primary);
+      background-color: #FFFFFF;
+    }
+
+    .drop-slot.is-correct {
+      border-color: var(--success-border);
+      background-color: var(--success-bg);
+    }
+
+    .drop-slot.is-incorrect {
+      border-color: var(--error-border);
+      background-color: var(--error-bg);
+      animation: shake 0.35s ease-in-out;
+    }
+
+    .pieces-bank {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.15rem;
+      padding: 1.5rem;
+      background-color: var(--bg-app);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      min-height: 130px;
+    }
+
+    .draggable-piece {
+      min-width: 105px;
+      min-height: 105px;
+      padding: 0.75rem 1.25rem;
+      background-color: var(--bg-card);
+      border: 3px solid var(--text-primary);
+      border-radius: var(--radius-md);
+      box-shadow: 0 4px 0 var(--text-primary);
+      font-size: var(--font-size-syllable);
+      font-weight: 800;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+      user-select: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+
+    .draggable-piece.is-word-piece {
+      min-width: 135px;
+      min-height: 76px;
+      padding: 0.65rem 1.35rem;
+      font-size: var(--font-size-word-tile);
+    }
+
+    .draggable-piece:hover:not(.is-locked) {
+      transform: translateY(-3px);
+      background-color: var(--accent-light);
+    }
+
+    .draggable-piece.is-dragging {
+      opacity: 0.45;
+    }
+
+    .draggable-piece.is-selected {
+      background-color: var(--accent-light);
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 4px var(--focus-ring);
+      transform: translateY(-4px);
+    }
+
+    .draggable-piece.is-locked {
+      cursor: default;
+      box-shadow: none;
+      border-color: var(--success-border);
+      background-color: var(--success-bg);
+      color: var(--success-border);
+    }
+
+    .activity-type-tag {
+      display: inline-block;
+      background-color: var(--accent-primary);
+      color: #FFFFFF;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    .word-prompt-display {
+      font-size: clamp(2.1rem, 5vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--text-primary);
+      margin: 0.5rem 0;
+    }
+
+    .missing-blank {
+      display: inline-block;
+      min-width: 1.4em;
+      padding: 0 0.25em;
+      border-bottom: 5px solid var(--accent-primary);
+      color: var(--accent-primary);
+      background-color: #FFFFFF;
+      border-radius: 8px 8px 0 0;
+    }
+
+    .missing-blank.is-filled-correct {
+      border-color: var(--success-border);
+      color: var(--success-border);
+      background-color: var(--success-bg);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.25rem;
+      width: 100%;
+      max-width: 760px;
+    }
+
+    .option-card-btn {
+      font-family: inherit;
+      font-size: 1.65rem;
+      font-weight: 800;
+      padding: 1.25rem 1.5rem;
+      background-color: var(--bg-card);
+      border: 3px solid var(--text-primary);
+      border-radius: var(--radius-md);
+      box-shadow: 0 4px 0 var(--text-primary);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .option-card-btn:hover:not(:disabled) {
+      background-color: var(--accent-light);
+      transform: translateY(-3px);
+    }
+
+    .option-card-btn:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--text-primary);
+    }
+
+    .option-card-btn.is-correct {
+      background-color: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-border);
+      box-shadow: none;
+    }
+
+    .option-card-btn.is-incorrect {
+      background-color: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error-border);
+      animation: shake 0.35s ease-in-out;
+    }
+
+    .option-card-btn:disabled {
+      cursor: default;
+      opacity: 0.75;
+    }
+
+    .option-card-btn.is-correct:disabled {
+      opacity: 1;
+    }
+
+    /* Pantalla de resumen final del Repaso General */
+    .summary-card {
+      text-align: center;
+      padding: 2rem;
+      background-color: var(--gold-bg);
+      border: 3px solid var(--gold-border);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 680px;
+    }
+
+    .summary-trophy {
+      font-size: 4.5rem;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    /* ==========================================================================
+       7. RETROALIMENTACIÓN, TOAST DE INSIGNIA Y PIE DE PÁGINA
+       ========================================================================== */
+    .feedback-region {
+      min-height: 4rem;
+      width: 100%;
+      max-width: 760px;
+      padding: 1rem 1.25rem;
+      border-radius: var(--radius-md);
+      text-align: center;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all var(--transition-speed);
+    }
+
+    .feedback-region.is-success {
+      background-color: var(--success-bg);
+      border: 2px solid var(--success-border);
+      color: var(--success-border);
+    }
+
+    .feedback-region.is-error {
+      background-color: var(--error-bg);
+      border: 2px solid var(--error-border);
+      color: var(--error-border);
+    }
+
+    .badge-toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background-color: var(--gold-bg);
+      border: 3px solid var(--gold-border);
+      color: var(--gold-text);
+      padding: 1rem 1.4rem;
+      border-radius: var(--radius-lg);
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.2);
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      z-index: 900;
+      animation: slideUp 0.3s ease-out;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    .app-footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--text-secondary);
+      font-size: 1rem;
+    }
+
+    @media (max-width: 640px) {
+      :root {
+        --font-size-xl: 1.6rem;
+        --font-size-syllable: 2rem;
+        --font-size-word-tile: 1.35rem;
+      }
+      .learning-card {
+        padding: 1.25rem;
+      }
+      .drop-slot, .draggable-piece {
+        min-width: 85px;
+        min-height: 85px;
+      }
+      .drop-slot.is-word-slot {
+        min-width: 130px;
+        min-height: 76px;
+      }
+      .draggable-piece.is-word-piece {
+        min-width: 115px;
+        min-height: 64px;
+      }
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+      .badge-toast {
+        left: 1rem;
+        right: 1rem;
+        bottom: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#app-root" class="skip-link">Saltar al área de aprendizaje</a>
+
+  <!-- CABECERA, MARCADOR DE ESTRELLAS Y NAVEGACIÓN -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="header-top-row">
+        <div class="brand-title">
+          <span aria-hidden="true">📖</span>
+          <span>LectoFácil</span>
+        </div>
+
+        <div class="rewards-hud">
+          <div class="stars-counter" aria-live="polite" aria-label="Estrellas acumuladas">
+            <span aria-hidden="true">⭐</span>
+            <span id="hud-stars-count">0</span>
+            <span>estrellas</span>
+          </div>
+
+          <button 
+            type="button" 
+            id="btn-toggle-badges" 
+            class="btn-badges-toggle" 
+            aria-expanded="false" 
+            aria-controls="badges-panel"
+          >
+            🏆 Mis Insignias (<span id="hud-badges-count">0</span>/4)
+          </button>
+        </div>
+      </div>
+
+      <nav class="module-nav" aria-label="Módulos de aprendizaje">
+        <button class="nav-btn" data-module="1" aria-current="page">
+          Módulo 1: Sílabas
+        </button>
+        <button class="nav-btn" data-module="2">
+          Módulo 2: Palabras
+        </button>
+        <button class="nav-btn" data-module="3">
+          Módulo 3: Oraciones
+        </button>
+        <button class="nav-btn" data-module="4">
+          🌟 Repaso General
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ÁREA PRINCIPAL -->
+  <main class="main-workspace" id="app-root" tabindex="-1">
+
+    <!-- PANEL DESPLEGABLE DE INSIGNIAS Y PROGRESO GLOBAL -->
+    <section 
+      id="badges-panel" 
+      class="badges-drawer" 
+      aria-labelledby="badges-drawer-heading" 
+      hidden
+    >
+      <div class="badges-drawer-header">
+        <h2 id="badges-drawer-heading" class="badges-drawer-title">
+          Logros e Insignias Desbloqueadas
+        </h2>
+        <button type="button" id="btn-reset-all-progress" class="btn-reset-progress">
+          Reiniciar progreso guardado
+        </button>
+      </div>
+
+      <div class="global-progress-wrap">
+        <div class="global-progress-label">
+          <span>Progreso general de la plataforma</span>
+          <span id="global-progress-percent">0%</span>
+        </div>
+        <div 
+          class="progress-track" 
+          role="progressbar" 
+          aria-valuemin="0" 
+          aria-valuemax="100" 
+          aria-valuenow="0" 
+          id="global-progress-bar"
+        >
+          <div class="progress-fill" id="global-progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="badges-grid" id="badges-grid"></div>
+    </section>
+    
+    <!-- ========================================================================
+         MÓDULO 1: CONSTRUCCIÓN DE PALABRAS POR SÍLABAS
+         ======================================================================== -->
+    <section 
+      id="module-1-container" 
+      class="learning-card" 
+      aria-labelledby="module-1-heading"
+    >
+      <div class="module-header">
+        <h1 id="module-1-heading" class="module-title">
+          Módulo 1: Construcción de Palabras
+        </h1>
+        <span id="m1-progress" class="progress-badge" aria-label="Progreso del Módulo 1">
+          Ejercicio 1 de 4
+        </span>
+      </div>
+
+      <div class="instruction-banner">
+        <p id="m1-instruction">
+          Arrastra o selecciona las sílabas en orden para formar la palabra.
+        </p>
+        <div class="controls-group">
+          <button type="button" id="m1-btn-reset" class="btn-action">
+            Reiniciar
+          </button>
+          <button type="button" id="m1-btn-next" class="btn-action btn-next" hidden>
+            Siguiente →
+          </button>
+        </div>
+      </div>
+
+      <div class="interactive-stage">
+        <div id="m1-stimulus" class="stimulus-box" aria-live="polite"></div>
+        <div id="m1-dropzones" class="dropzone-container" role="region" aria-label="Espacios para colocar las sílabas"></div>
+        <div id="m1-bank" class="pieces-bank" role="region" aria-label="Fichas disponibles"></div>
+        <div id="m1-feedback" class="feedback-region" role="status" aria-live="assertive"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         MÓDULO 2: PALABRAS Y ORTOGRAFÍA
+         ======================================================================== -->
+    <section 
+      id="module-2-container" 
+      class="learning-card" 
+      aria-labelledby="module-2-heading"
+      hidden
+    >
+      <div class="module-header">
+        <h1 id="module-2-heading" class="module-title">
+          Módulo 2: Palabras y Ortografía
+        </h1>
+        <span id="m2-progress" class="progress-badge" aria-label="Progreso del Módulo 2">
+          Ejercicio 1 de 6
+        </span>
+      </div>
+
+      <div class="instruction-banner">
+        <p id="m2-instruction">
+          Observa la pista y selecciona la opción correcta.
+        </p>
+        <div class="controls-group">
+          <button type="button" id="m2-btn-reset" class="btn-action">
+            Reiniciar
+          </button>
+          <button type="button" id="m2-btn-next" class="btn-action btn-next" hidden>
+            Siguiente →
+          </button>
+        </div>
+      </div>
+
+      <div class="interactive-stage">
+        <div id="m2-stimulus" class="stimulus-box" aria-live="polite"></div>
+        <div 
+          id="m2-options" 
+          class="options-grid" 
+          role="group" 
+          aria-label="Opciones de respuesta"
+        ></div>
+        <div id="m2-feedback" class="feedback-region" role="status" aria-live="assertive"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         MÓDULO 3: CONSTRUCCIÓN DE ORACIONES (SUJETO + VERBO + COMPLEMENTO)
+         ======================================================================== -->
+    <section 
+      id="module-3-container" 
+      class="learning-card" 
+      aria-labelledby="module-3-heading"
+      hidden
+    >
+      <div class="module-header">
+        <h1 id="module-3-heading" class="module-title">
+          Módulo 3: Construcción de Oraciones
+        </h1>
+        <span id="m3-progress" class="progress-badge" aria-label="Progreso del Módulo 3">
+          Ejercicio 1 de 5
+        </span>
+      </div>
+
+      <div class="instruction-banner">
+        <p id="m3-instruction">
+          Ordena los bloques (Sujeto + Verbo + Complemento) para formar la oración.
+        </p>
+        <div class="controls-group">
+          <button type="button" id="m3-btn-reset" class="btn-action">
+            Reiniciar
+          </button>
+          <button type="button" id="m3-btn-next" class="btn-action btn-next" hidden>
+            Siguiente →
+          </button>
+        </div>
+      </div>
+
+      <div class="interactive-stage">
+        <div id="m3-stimulus" class="stimulus-box" aria-live="polite"></div>
+        <div id="m3-dropzones" class="dropzone-container" role="region" aria-label="Espacios sintácticos para la oración"></div>
+        <div id="m3-bank" class="pieces-bank" role="region" aria-label="Palabras disponibles para ordenar"></div>
+        <div id="m3-feedback" class="feedback-region" role="status" aria-live="assertive"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         MÓDULO 4: REPASO GENERAL INTEGRADOR
+         ======================================================================== -->
+    <section 
+      id="module-4-container" 
+      class="learning-card" 
+      aria-labelledby="module-4-heading"
+      hidden
+    >
+      <div class="module-header">
+        <h1 id="module-4-heading" class="module-title">
+          Repaso General: Desafío Integrador
+        </h1>
+        <span id="m4-progress" class="progress-badge" aria-label="Progreso del Repaso General">
+          Reto 1 de 6
+        </span>
+      </div>
+
+      <div class="instruction-banner">
+        <p id="m4-instruction">
+          Demuestra todo lo aprendido resolviendo ejercicios combinados de sílabas, palabras y oraciones.
+        </p>
+        <div class="controls-group">
+          <button type="button" id="m4-btn-reset" class="btn-action">
+            Nueva sesión
+          </button>
+          <button type="button" id="m4-btn-next" class="btn-action btn-next" hidden>
+            Siguiente →
+          </button>
+        </div>
+      </div>
+
+      <div class="interactive-stage" id="m4-stage">
+        <div id="m4-stimulus" class="stimulus-box" aria-live="polite"></div>
+        <div id="m4-dropzones" class="dropzone-container" role="region" aria-label="Casillas del reto de repaso" hidden></div>
+        <div id="m4-bank" class="pieces-bank" role="region" aria-label="Fichas del reto de repaso" hidden></div>
+        <div id="m4-options" class="options-grid" role="group" aria-label="Opciones del reto de repaso" hidden></div>
+        <div id="m4-summary" class="summary-card" hidden></div>
+        <div id="m4-feedback" class="feedback-region" role="status" aria-live="assertive"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- NOTIFICACIÓN FLOTANTE DE INSIGNIA DESBLOQUEADA -->
+  <div id="badge-toast" class="badge-toast" role="status" aria-live="polite" hidden>
+    <span id="badge-toast-icon" style="font-size: 2rem;" aria-hidden="true">🏅</span>
+    <div>
+      <div style="font-size: 0.85rem; text-transform: uppercase;">¡Nueva insignia desbloqueada!</div>
+      <div id="badge-toast-name">Constructor de Sílabas</div>
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    <p>LectoFácil — Plataforma Educativa de Lectoescritura Accesible (Edición Consolidada)</p>
+  </footer>
+
+  <!-- ==========================================================================
+       ARQUITECTURA JAVASCRIPT MODULAR CONSOLIDADA
+       ========================================================================== -->
+  <script>
+    const LectoApp = (() => {
+      const STORAGE_KEY = 'lectofacil_progress_v1';
+
+      // 1. BANCO DE CONTENIDOS PEDAGÓGICOS
+      const EXERCISES_MODULE_1 = [
+        { word: 'CASA', syllables: ['CA', 'SA'], emoji: '🏠', hint: 'Lugar donde vivimos' },
+        { word: 'MESA', syllables: ['ME', 'SA'], emoji: '🪑', hint: 'Mueble con patas para comer o estudiar' },
+        { word: 'PELOTA', syllables: ['PE', 'LO', 'TA'], emoji: '⚽', hint: 'Juguete redondo para patear o lanzar' },
+        { word: 'MARIPOSA', syllables: ['MA', 'RI', 'PO', 'SA'], emoji: '🦋', hint: 'Insecto con alas de colores' }
+      ];
+
+      const EXERCISES_MODULE_2 = [
+        {
+          type: 'image-match',
+          tag: 'Imagen y palabra',
+          instruction: 'Selecciona la palabra que corresponde a la imagen.',
+          emoji: '🌳',
+          hint: 'Planta grande con tronco y hojas',
+          options: ['ÁRBOL', 'NUBE', 'FLOR'],
+          answer: 'ÁRBOL',
+          explanation: '¡Muy bien! La imagen representa un ÁRBOL.'
+        },
+        {
+          type: 'fill-letter',
+          tag: 'Completar palabra',
+          instruction: 'Elige la letra correcta para completar la palabra.',
+          emoji: '🐘',
+          before: 'ELE',
+          after: 'ANTE',
+          options: ['F', 'B', 'V'],
+          answer: 'F',
+          fullWord: 'ELEFANTE',
+          explanation: '¡Correcto! ELEFANTE se escribe con F.'
+        },
+        {
+          type: 'spelling-check',
+          tag: 'Validación ortográfica',
+          instruction: '¿Cuál de estas palabras está escrita correctamente?',
+          emoji: '🍦',
+          hint: 'Postre frío y dulce',
+          options: ['ELADO', 'HELADO', 'HELADÓ'],
+          answer: 'HELADO',
+          explanation: '¡Excelente! HELADO comienza con H muda y lleva acento en la A.'
+        },
+        {
+          type: 'fill-letter',
+          tag: 'Completar palabra',
+          instruction: 'Elige la letra correcta para completar la palabra.',
+          emoji: '🚢',
+          before: '',
+          after: 'ARCO',
+          options: ['B', 'V', 'P'],
+          answer: 'B',
+          fullWord: 'BARCO',
+          explanation: '¡Así es! BARCO se escribe con B.'
+        },
+        {
+          type: 'image-match',
+          tag: 'Imagen y palabra',
+          instruction: 'Selecciona el nombre correcto del animal.',
+          emoji: '🐢',
+          hint: 'Animal con caparazón que camina despacio',
+          options: ['CONEJO', 'TORTUGA', 'BALLENA'],
+          answer: 'TORTUGA',
+          explanation: '¡Correcto! Es una TORTUGA.'
+        },
+        {
+          type: 'spelling-check',
+          tag: 'Validación ortográfica',
+          instruction: 'Selecciona la palabra escrita con ortografía correcta.',
+          emoji: '✏️',
+          hint: 'Útil escolar que sirve para escribir y borrar',
+          options: ['LAPIS', 'LÁPIS', 'LÁPIZ'],
+          answer: 'LÁPIZ',
+          explanation: '¡Perfecto! LÁPIZ lleva tilde en la Á y termina en Z.'
+        }
+      ];
+
+      const EXERCISES_MODULE_3 = [
+        {
+          sentence: 'El perro bebe agua.',
+          tokens: ['El perro', 'bebe', 'agua.'],
+          roles: ['Sujeto', 'Verbo', 'Complemento'],
+          emoji: '🐕💧',
+          context: '¿Quién realiza la acción y qué toma del plato?'
+        },
+        {
+          sentence: 'La niña lee un libro.',
+          tokens: ['La niña', 'lee', 'un libro.'],
+          roles: ['Sujeto', 'Verbo', 'Complemento'],
+          emoji: '👧📖',
+          context: 'En la biblioteca, alguien disfruta de una historia.'
+        },
+        {
+          sentence: 'El sol ilumina el parque.',
+          tokens: ['El sol', 'ilumina', 'el parque.'],
+          roles: ['Sujeto', 'Verbo', 'Complemento'],
+          emoji: '☀️🌳',
+          context: 'Es un día despejado y lleno de luz al aire libre.'
+        },
+        {
+          sentence: 'Mi abuelo cocina sopa caliente.',
+          tokens: ['Mi abuelo', 'cocina', 'sopa caliente.'],
+          roles: ['Sujeto', 'Verbo', 'Complemento'],
+          emoji: '👴🍲',
+          context: 'En la cocina preparan un plato delicioso para el almuerzo.'
+        },
+        {
+          sentence: 'Los pájaros cantan en el árbol.',
+          tokens: ['Los pájaros', 'cantan', 'en el árbol.'],
+          roles: ['Sujeto', 'Verbo', 'Complemento'],
+          emoji: '🐦🎶',
+          context: 'Por la mañana se escuchan melodías entre las ramas.'
+        }
+      ];
+
+      const BADGES_CATALOG = [
+        {
+          id: 'badge_m1',
+          icon: '🔤',
+          name: 'Constructor de Sílabas',
+          desc: 'Completa los 4 ejercicios del Módulo 1.'
+        },
+        {
+          id: 'badge_m2',
+          icon: '✍️',
+          name: 'Maestro Ortográfico',
+          desc: 'Completa los 6 retos del Módulo 2.'
+        },
+        {
+          id: 'badge_m3',
+          icon: '🧩',
+          name: 'Arquitecto de Oraciones',
+          desc: 'Completa las 5 oraciones del Módulo 3.'
+        },
+        {
+          id: 'badge_graduate',
+          icon: '🎓',
+          name: 'Graduado LectoFácil',
+          desc: 'Supera el Repaso General Integrador.'
+        }
+      ];
+
+      // 2. ESTADO GLOBAL DE LA APLICACIÓN
+      const state = {
+        currentModule: 1,
+        rewards: {
+          stars: 0,
+          completedIds: [], // Identificadores únicos de ejercicios premiados
+          unlockedBadges: []
+        },
+        m1: { index: 0, isCompleted: false, draggedPieceId: null, selectedPieceId: null },
+        m2: { index: 0, isCompleted: false },
+        m3: { index: 0, isCompleted: false, draggedPieceId: null, selectedPieceId: null },
+        m4: {
+          queue: [],
+          index: 0,
+          isCompleted: false,
+          draggedPieceId: null,
+          selectedPieceId: null
+        }
+      };
+
+      // 3. CACHÉ DE REFERENCIAS AL DOM
+      const dom = {
+        navButtons: document.querySelectorAll('.nav-btn'),
+        hud: {
+          starsCount: document.getElementById('hud-stars-count'),
+          badgesCount: document.getElementById('hud-badges-count'),
+          toggleBadgesBtn: document.getElementById('btn-toggle-badges'),
+          badgesPanel: document.getElementById('badges-panel'),
+          badgesGrid: document.getElementById('badges-grid'),
+          resetAllBtn: document.getElementById('btn-reset-all-progress'),
+          progressPercent: document.getElementById('global-progress-percent'),
+          progressFill: document.getElementById('global-progress-fill'),
+          progressBar: document.getElementById('global-progress-bar'),
+          toast: document.getElementById('badge-toast'),
+          toastIcon: document.getElementById('badge-toast-icon'),
+          toastName: document.getElementById('badge-toast-name')
+        },
+        m1: {
+          container: document.getElementById('module-1-container'),
+          progress: document.getElementById('m1-progress'),
+          stimulus: document.getElementById('m1-stimulus'),
+          dropzones: document.getElementById('m1-dropzones'),
+          bank: document.getElementById('m1-bank'),
+          feedback: document.getElementById('m1-feedback'),
+          resetBtn: document.getElementById('m1-btn-reset'),
+          nextBtn: document.getElementById('m1-btn-next')
+        },
+        m2: {
+          container: document.getElementById('module-2-container'),
+          progress: document.getElementById('m2-progress'),
+          instruction: document.getElementById('m2-instruction'),
+          stimulus: document.getElementById('m2-stimulus'),
+          options: document.getElementById('m2-options'),
+          feedback: document.getElementById('m2-feedback'),
+          resetBtn: document.getElementById('m2-btn-reset'),
+          nextBtn: document.getElementById('m2-btn-next')
+        },
+        m3: {
+          container: document.getElementById('module-3-container'),
+          progress: document.getElementById('m3-progress'),
+          stimulus: document.getElementById('m3-stimulus'),
+          dropzones: document.getElementById('m3-dropzones'),
+          bank: document.getElementById('m3-bank'),
+          feedback: document.getElementById('m3-feedback'),
+          resetBtn: document.getElementById('m3-btn-reset'),
+          nextBtn: document.getElementById('m3-btn-next')
+        },
+        m4: {
+          container: document.getElementById('module-4-container'),
+          progress: document.getElementById('m4-progress'),
+          instruction: document.getElementById('m4-instruction'),
+          stimulus: document.getElementById('m4-stimulus'),
+          dropzones: document.getElementById('m4-dropzones'),
+          bank: document.getElementById('m4-bank'),
+          options: document.getElementById('m4-options'),
+          summary: document.getElementById('m4-summary'),
+          feedback: document.getElementById('m4-feedback'),
+          resetBtn: document.getElementById('m4-btn-reset'),
+          nextBtn: document.getElementById('m4-btn-next')
+        }
+      };
+
+      // 4. SINTETIZADOR DE AUDIO ACCESIBLE (Web Audio API)
+      const SoundFX = {
+        ctx: null,
+        initContext() {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) this.ctx = new AudioCtx();
+          }
+        },
+        playTone(freq, duration, type = 'sine', delay = 0) {
+          this.initContext();
+          if (!this.ctx) return;
+
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, this.ctx.currentTime + delay);
+
+          gain.gain.setValueAtTime(0.14, this.ctx.currentTime + delay);
+          gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + delay + duration);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+
+          osc.start(this.ctx.currentTime + delay);
+          osc.stop(this.ctx.currentTime + delay + duration);
+        },
+        playDrop() {
+          this.playTone(440, 0.12, 'triangle');
+        },
+        playSuccess() {
+          this.playTone(523.25, 0.2, 'sine', 0);
+          this.playTone(659.25, 0.2, 'sine', 0.12);
+          this.playTone(783.99, 0.35, 'sine', 0.24);
+        },
+        playBadgeUnlock() {
+          this.playTone(523.25, 0.15, 'triangle', 0);
+          this.playTone(659.25, 0.15, 'triangle', 0.1);
+          this.playTone(783.99, 0.15, 'triangle', 0.2);
+          this.playTone(1046.50, 0.45, 'triangle', 0.3);
+        },
+        playError() {
+          this.playTone(220, 0.25, 'sawtooth', 0);
+        }
+      };
+
+      // 5. GESTOR DE RECOMPENSAS, INSIGNIAS Y PERSISTENCIA
+      const RewardsManager = {
+        toastTimer: null,
+
+        load() {
+          try {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) {
+              const parsed = JSON.parse(saved);
+              state.rewards.stars = Number(parsed.stars) || 0;
+              state.rewards.completedIds = Array.isArray(parsed.completedIds) ? parsed.completedIds : [];
+              state.rewards.unlockedBadges = Array.isArray(parsed.unlockedBadges) ? parsed.unlockedBadges : [];
+            }
+          } catch (e) {
+            console.warn('No se pudo leer el progreso local:', e);
+          }
+          this.renderHUD();
+        },
+
+        save() {
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state.rewards));
+          } catch (e) {
+            console.warn('No se pudo guardar el progreso local:', e);
+          }
+        },
+
+        awardExercise(exerciseKey, starValue = 1) {
+          if (!state.rewards.completedIds.includes(exerciseKey)) {
+            state.rewards.completedIds.push(exerciseKey);
+            state.rewards.stars += starValue;
+            this.save();
+            this.renderHUD();
+          }
+        },
+
+        unlockBadge(badgeId) {
+          if (state.rewards.unlockedBadges.includes(badgeId)) return;
+          const badge = BADGES_CATALOG.find(b => b.id === badgeId);
+          if (!badge) return;
+
+          state.rewards.unlockedBadges.push(badgeId);
+          state.rewards.stars += 3; // Bonificación por insignia
+          this.save();
+          this.renderHUD();
+          this.showToast(badge);
+          SoundFX.playBadgeUnlock();
+        },
+
+        showToast(badge) {
+          clearTimeout(this.toastTimer);
+          dom.hud.toastIcon.textContent = badge.icon;
+          dom.hud.toastName.textContent = badge.name;
+          dom.hud.toast.hidden = false;
+
+          this.toastTimer = setTimeout(() => {
+            dom.hud.toast.hidden = true;
+          }, 4200);
+        },
+
+        renderHUD() {
+          dom.hud.starsCount.textContent = state.rewards.stars;
+          dom.hud.badgesCount.textContent = state.rewards.unlockedBadges.length;
+
+          // Calcular progreso global (15 ejercicios base + 1 repaso = 16 hitos)
+          const totalMilestones = EXERCISES_MODULE_1.length + EXERCISES_MODULE_2.length + EXERCISES_MODULE_3.length + 1;
+          const completedBaseCount = state.rewards.completedIds.filter(id => !id.startsWith('m4_item_')).length;
+          const percent = Math.min(100, Math.round((completedBaseCount / totalMilestones) * 100));
+
+          dom.hud.progressPercent.textContent = `${percent}%`;
+          dom.hud.progressFill.style.width = `${percent}%`;
+          dom.hud.progressBar.setAttribute('aria-valuenow', percent);
+
+          // Marcar pestañas de navegación completadas
+          const badgeMap = { 1: 'badge_m1', 2: 'badge_m2', 3: 'badge_m3', 4: 'badge_graduate' };
+          dom.navButtons.forEach(btn => {
+            const modNum = Number(btn.dataset.module);
+            if (state.rewards.unlockedBadges.includes(badgeMap[modNum])) {
+              btn.classList.add('is-module-done');
+            } else {
+              btn.classList.remove('is-module-done');
+            }
+          });
+
+          // Renderizar cuadrícula de insignias
+          dom.hud.badgesGrid.innerHTML = '';
+          BADGES_CATALOG.forEach(badge => {
+            const unlocked = state.rewards.unlockedBadges.includes(badge.id);
+            const card = document.createElement('article');
+            card.className = `badge-card ${unlocked ? 'is-unlocked' : ''}`;
+            card.setAttribute('aria-label', `${badge.name}: ${unlocked ? 'Desbloqueada' : 'Bloqueada'}. ${badge.desc}`);
+            card.innerHTML = `
+              <span class="badge-icon" aria-hidden="true">${badge.icon}</span>
+              <h3 class="badge-name">${badge.name}</h3>
+              <p class="badge-desc">${badge.desc}</p>
+              <strong style="font-size:0.85rem; color:${unlocked ? 'var(--success-border)' : 'var(--text-secondary)'}">
+                ${unlocked ? '✓ Desbloqueada' : '🔒 Pendiente'}
+              </strong>
+            `;
+            dom.hud.badgesGrid.appendChild(card);
+          });
+        },
+
+        resetAll() {
+          state.rewards = { stars: 0, completedIds: [], unlockedBadges: [] };
+          this.save();
+          this.renderHUD();
+          state.m1.index = 0;
+          state.m2.index = 0;
+          state.m3.index = 0;
+          Modules[1].reset();
+          if (Modules[2].initialized) Modules[2].reset();
+          if (Modules[3].initialized) Modules[3].reset();
+          if (Modules[4].initialized) Modules[4].reset();
+        }
+      };
+
+      // 6. UTILIDADES DE INTERFAZ COMPARTIDAS
+      const UI = {
+        announceFeedback(targetEl, message, type = 'neutral') {
+          targetEl.textContent = message;
+          targetEl.className = 'feedback-region';
+          if (type === 'success') targetEl.classList.add('is-success');
+          if (type === 'error') targetEl.classList.add('is-error');
+        },
+        clearFeedback(targetEl) {
+          targetEl.textContent = '';
+          targetEl.className = 'feedback-region';
+        },
+        shuffleDistinct(array) {
+          if (array.length <= 1) return [...array];
+          const original = array.join('|');
+          let shuffled;
+          do {
+            shuffled = [...array].sort(() => Math.random() - 0.5);
+          } while (shuffled.join('|') === original);
+          return shuffled;
+        }
+      };
+
+      // 7. MOTOR MÓDULO 1: SÍLABAS (DRAG & DROP + ACCESIBILIDAD)
+      const DragAndDropEngine = {
+        setup() {
+          this.bindBankEvents();
+          this.loadExercise(state.m1.index);
+        },
+
+        loadExercise(index) {
+          const exercise = EXERCISES_MODULE_1[index];
+          state.m1.isCompleted = false;
+          state.m1.draggedPieceId = null;
+          state.m1.selectedPieceId = null;
+
+          UI.clearFeedback(dom.m1.feedback);
+          dom.m1.nextBtn.hidden = true;
+          dom.m1.progress.textContent = `Ejercicio ${index + 1} de ${EXERCISES_MODULE_1.length}`;
+
+          dom.m1.stimulus.innerHTML = `
+            <span class="stimulus-emoji" aria-hidden="true">${exercise.emoji}</span>
+            <p class="stimulus-hint">${exercise.hint}</p>
+          `;
+
+          dom.m1.dropzones.innerHTML = '';
+          exercise.syllables.forEach((_, slotIdx) => {
+            const slot = document.createElement('div');
+            slot.className = 'drop-slot';
+            slot.dataset.slotIndex = slotIdx;
+            slot.setAttribute('tabindex', '0');
+            slot.setAttribute('role', 'button');
+            slot.setAttribute('aria-label', `Casilla ${slotIdx + 1} vacía`);
+            slot.textContent = '?';
+
+            this.attachSlotEvents(slot);
+            dom.m1.dropzones.appendChild(slot);
+          });
+
+          const shuffled = UI.shuffleDistinct(exercise.syllables);
+          dom.m1.bank.innerHTML = '';
+          shuffled.forEach((syllable, idx) => {
+            const piece = document.createElement('div');
+            piece.id = `m1-piece-${index}-${idx}`;
+            piece.className = 'draggable-piece';
+            piece.draggable = true;
+            piece.dataset.value = syllable;
+            piece.setAttribute('tabindex', '0');
+            piece.setAttribute('role', 'button');
+            piece.setAttribute('aria-label', `Sílaba ${syllable}`);
+            piece.textContent = syllable;
+
+            this.attachPieceEvents(piece);
+            dom.m1.bank.appendChild(piece);
+          });
+        },
+
+        attachPieceEvents(piece) {
+          piece.addEventListener('dragstart', (e) => {
+            if (state.m1.isCompleted) { e.preventDefault(); return; }
+            state.m1.draggedPieceId = piece.id;
+            piece.classList.add('is-dragging');
+            e.dataTransfer.setData('text/plain', piece.id);
+            e.dataTransfer.effectAllowed = 'move';
+          });
+
+          piece.addEventListener('dragend', () => {
+            piece.classList.remove('is-dragging');
+            state.m1.draggedPieceId = null;
+          });
+
+          const handleActivate = (e) => {
+            e.stopPropagation();
+            if (state.m1.isCompleted) return;
+            if (piece.parentElement.classList.contains('drop-slot')) {
+              this.returnPieceToBank(piece);
+              return;
+            }
+            const wasSelected = state.m1.selectedPieceId === piece.id;
+            this.clearSelection();
+            if (!wasSelected) {
+              state.m1.selectedPieceId = piece.id;
+              piece.classList.add('is-selected');
+              UI.announceFeedback(dom.m1.feedback, `Ficha "${piece.dataset.value}" seleccionada. Elige una casilla.`);
+            } else {
+              UI.clearFeedback(dom.m1.feedback);
+            }
+          };
+
+          piece.addEventListener('click', handleActivate);
+          piece.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleActivate(e); }
+          });
+        },
+
+        attachSlotEvents(slot) {
+          slot.addEventListener('dragover', (e) => {
+            if (state.m1.isCompleted) return;
+            e.preventDefault();
+            slot.classList.add('is-dragover');
+          });
+          slot.addEventListener('dragleave', () => slot.classList.remove('is-dragover'));
+          slot.addEventListener('drop', (e) => {
+            e.preventDefault();
+            slot.classList.remove('is-dragover');
+            if (state.m1.isCompleted) return;
+            const pieceId = e.dataTransfer.getData('text/plain') || state.m1.draggedPieceId;
+            const piece = document.getElementById(pieceId);
+            if (piece && piece.id.startsWith('m1-')) this.placePieceInSlot(piece, slot);
+          });
+
+          const handleSlotActivate = () => {
+            if (state.m1.isCompleted) return;
+            if (state.m1.selectedPieceId) {
+              const piece = document.getElementById(state.m1.selectedPieceId);
+              if (piece) { this.placePieceInSlot(piece, slot); this.clearSelection(); }
+            }
+          };
+          slot.addEventListener('click', handleSlotActivate);
+          slot.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleSlotActivate(); }
+          });
+        },
+
+        bindBankEvents() {
+          dom.m1.bank.addEventListener('dragover', (e) => { if (!state.m1.isCompleted) e.preventDefault(); });
+          dom.m1.bank.addEventListener('drop', (e) => {
+            e.preventDefault();
+            if (state.m1.isCompleted) return;
+            const pieceId = e.dataTransfer.getData('text/plain') || state.m1.draggedPieceId;
+            const piece = document.getElementById(pieceId);
+            if (piece && piece.id.startsWith('m1-') && piece.parentElement.classList.contains('drop-slot')) {
+              this.returnPieceToBank(piece);
+            }
+          });
+        },
+
+        placePieceInSlot(piece, slot) {
+          const existingPiece = slot.querySelector('.draggable-piece');
+          if (existingPiece) this.returnPieceToBank(existingPiece);
+
+          const previousParent = piece.parentElement;
+          if (previousParent && previousParent.classList.contains('drop-slot')) {
+            this.resetSlotAppearance(previousParent);
+          }
+
+          slot.textContent = '';
+          slot.appendChild(piece);
+          slot.classList.add('is-occupied');
+          slot.classList.remove('is-incorrect');
+          slot.setAttribute('aria-label', `Casilla ${Number(slot.dataset.slotIndex) + 1} con sílaba ${piece.dataset.value}`);
+
+          SoundFX.playDrop();
+          const slots = Array.from(dom.m1.dropzones.querySelectorAll('.drop-slot'));
+          if (slots.every(s => s.querySelector('.draggable-piece') !== null)) {
+            this.validateAnswer(slots);
+          }
+        },
+
+        returnPieceToBank(piece) {
+          const parentSlot = piece.parentElement;
+          dom.m1.bank.appendChild(piece);
+          if (parentSlot && parentSlot.classList.contains('drop-slot')) {
+            this.resetSlotAppearance(parentSlot);
+          }
+          dom.m1.dropzones.querySelectorAll('.drop-slot').forEach(s => s.classList.remove('is-incorrect'));
+          UI.clearFeedback(dom.m1.feedback);
+        },
+
+        resetSlotAppearance(slot) {
+          slot.classList.remove('is-occupied', 'is-correct', 'is-incorrect');
+          slot.textContent = '?';
+          slot.setAttribute('aria-label', `Casilla ${Number(slot.dataset.slotIndex) + 1} vacía`);
+        },
+
+        clearSelection() {
+          state.m1.selectedPieceId = null;
+          dom.m1.bank.querySelectorAll('.draggable-piece').forEach(p => p.classList.remove('is-selected'));
+        },
+
+        validateAnswer(slots) {
+          const exercise = EXERCISES_MODULE_1[state.m1.index];
+          const formedWord = slots.map(s => s.querySelector('.draggable-piece').dataset.value).join('');
+
+          if (formedWord === exercise.word) {
+            state.m1.isCompleted = true;
+            SoundFX.playSuccess();
+            RewardsManager.awardExercise(`m1_${state.m1.index}`, 1);
+
+            slots.forEach(slot => {
+              slot.classList.add('is-correct');
+              const piece = slot.querySelector('.draggable-piece');
+              piece.draggable = false;
+              piece.classList.add('is-locked');
+            });
+
+            if (state.m1.index < EXERCISES_MODULE_1.length - 1) {
+              UI.announceFeedback(dom.m1.feedback, `¡Excelente! Formaste "${exercise.word}" (+1 ⭐).`, 'success');
+              dom.m1.nextBtn.hidden = false;
+              dom.m1.nextBtn.focus();
+            } else {
+              RewardsManager.unlockBadge('badge_m1');
+              UI.announceFeedback(dom.m1.feedback, `¡Felicidades! Completaste el Módulo 1 y ganaste la insignia Constructor de Sílabas.`, 'success');
+            }
+          } else {
+            SoundFX.playError();
+            slots.forEach(slot => slot.classList.add('is-incorrect'));
+            UI.announceFeedback(dom.m1.feedback, `Formaste "${formedWord}". Revisa el orden de las sílabas e inténtalo de nuevo.`, 'error');
+          }
+        }
+      };
+
+      // 8. MOTOR MÓDULO 2: PALABRAS Y ORTOGRAFÍA
+      const WordModuleEngine = {
+        loadExercise(index) {
+          const exercise = EXERCISES_MODULE_2[index];
+          state.m2.isCompleted = false;
+
+          UI.clearFeedback(dom.m2.feedback);
+          dom.m2.nextBtn.hidden = true;
+          dom.m2.progress.textContent = `Ejercicio ${index + 1} de ${EXERCISES_MODULE_2.length}`;
+          dom.m2.instruction.textContent = exercise.instruction;
+
+          if (exercise.type === 'fill-letter') {
+            dom.m2.stimulus.innerHTML = `
+              <span class="activity-type-tag">${exercise.tag}</span>
+              <span class="stimulus-emoji" aria-hidden="true">${exercise.emoji}</span>
+              <p class="word-prompt-display" aria-label="Palabra incompleta: ${exercise.before} espacio ${exercise.after}">
+                ${exercise.before}<span id="m2-blank-slot" class="missing-blank">_</span>${exercise.after}
+              </p>
+            `;
+          } else {
+            dom.m2.stimulus.innerHTML = `
+              <span class="activity-type-tag">${exercise.tag}</span>
+              <span class="stimulus-emoji" aria-hidden="true">${exercise.emoji}</span>
+              <p class="stimulus-hint">${exercise.hint}</p>
+            `;
+          }
+
+          dom.m2.options.innerHTML = '';
+          exercise.options.forEach((optionText) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'option-card-btn';
+            btn.textContent = optionText;
+            btn.setAttribute('aria-label', `Opción ${optionText}`);
+
+            btn.addEventListener('click', () => this.handleSelection(btn, optionText, exercise));
+            dom.m2.options.appendChild(btn);
+          });
+        },
+
+        handleSelection(button, selectedValue, exercise) {
+          if (state.m2.isCompleted) return;
+
+          if (selectedValue === exercise.answer) {
+            state.m2.isCompleted = true;
+            SoundFX.playSuccess();
+            RewardsManager.awardExercise(`m2_${state.m2.index}`, 1);
+
+            if (exercise.type === 'fill-letter') {
+              const blankEl = document.getElementById('m2-blank-slot');
+              if (blankEl) {
+                blankEl.textContent = selectedValue;
+                blankEl.classList.add('is-filled-correct');
+              }
+            }
+
+            dom.m2.options.querySelectorAll('.option-card-btn').forEach((btn) => {
+              btn.disabled = true;
+              if (btn === button) btn.classList.add('is-correct');
+            });
+
+            if (state.m2.index < EXERCISES_MODULE_2.length - 1) {
+              UI.announceFeedback(dom.m2.feedback, `${exercise.explanation} (+1 ⭐)`, 'success');
+              dom.m2.nextBtn.hidden = false;
+              dom.m2.nextBtn.focus();
+            } else {
+              RewardsManager.unlockBadge('badge_m2');
+              UI.announceFeedback(dom.m2.feedback, `${exercise.explanation} ¡Completaste el Módulo 2 y desbloqueaste Maestro Ortográfico!`, 'success');
+            }
+          } else {
+            SoundFX.playError();
+            button.classList.remove('is-incorrect');
+            void button.offsetWidth;
+            button.classList.add('is-incorrect');
+            UI.announceFeedback(dom.m2.feedback, `"${selectedValue}" no es la opción correcta. Observa con atención e inténtalo de nuevo.`, 'error');
+          }
+        }
+      };
+
+      // 9. MOTOR MÓDULO 3: CONSTRUCCIÓN DE ORACIONES
+      const SentenceBuilderEngine = {
+        setup() {
+          this.bindBankEvents();
+          this.loadExercise(state.m3.index);
+        },
+
+        loadExercise(index) {
+          const exercise = EXERCISES_MODULE_3[index];
+          state.m3.isCompleted = false;
+          state.m3.draggedPieceId = null;
+          state.m3.selectedPieceId = null;
+
+          UI.clearFeedback(dom.m3.feedback);
+          dom.m3.nextBtn.hidden = true;
+          dom.m3.progress.textContent = `Ejercicio ${index + 1} de ${EXERCISES_MODULE_3.length}`;
+
+          dom.m3.stimulus.innerHTML = `
+            <span class="stimulus-emoji" aria-hidden="true">${exercise.emoji}</span>
+            <p class="stimulus-hint">${exercise.context}</p>
+          `;
+
+          dom.m3.dropzones.innerHTML = '';
+          exercise.tokens.forEach((_, slotIdx) => {
+            const roleName = exercise.roles[slotIdx] || `Parte ${slotIdx + 1}`;
+            const slot = document.createElement('div');
+            slot.className = 'drop-slot is-word-slot';
+            slot.dataset.slotIndex = slotIdx;
+            slot.dataset.roleLabel = roleName;
+            slot.setAttribute('tabindex', '0');
+            slot.setAttribute('role', 'button');
+            slot.setAttribute('aria-label', `Casilla ${slotIdx + 1}: ${roleName}, vacía`);
+            slot.innerHTML = `<span class="slot-role-label">${roleName}</span><span>?</span>`;
+
+            this.attachSlotEvents(slot);
+            dom.m3.dropzones.appendChild(slot);
+          });
+
+          const shuffled = UI.shuffleDistinct(exercise.tokens);
+          dom.m3.bank.innerHTML = '';
+          shuffled.forEach((tokenText, idx) => {
+            const piece = document.createElement('div');
+            piece.id = `m3-piece-${index}-${idx}`;
+            piece.className = 'draggable-piece is-word-piece';
+            piece.draggable = true;
+            piece.dataset.value = tokenText;
+            piece.setAttribute('tabindex', '0');
+            piece.setAttribute('role', 'button');
+            piece.setAttribute('aria-label', `Bloque: ${tokenText}`);
+            piece.textContent = tokenText;
+
+            this.attachPieceEvents(piece);
+            dom.m3.bank.appendChild(piece);
+          });
+        },
+
+        attachPieceEvents(piece) {
+          piece.addEventListener('dragstart', (e) => {
+            if (state.m3.isCompleted) { e.preventDefault(); return; }
+            state.m3.draggedPieceId = piece.id;
+            piece.classList.add('is-dragging');
+            e.dataTransfer.setData('text/plain', piece.id);
+            e.dataTransfer.effectAllowed = 'move';
+          });
+
+          piece.addEventListener('dragend', () => {
+            piece.classList.remove('is-dragging');
+            state.m3.draggedPieceId = null;
+          });
+
+          const handleActivate = (e) => {
+            e.stopPropagation();
+            if (state.m3.isCompleted) return;
+            if (piece.parentElement.classList.contains('drop-slot')) {
+              this.returnPieceToBank(piece);
+              return;
+            }
+            const wasSelected = state.m3.selectedPieceId === piece.id;
+            this.clearSelection();
+            if (!wasSelected) {
+              state.m3.selectedPieceId = piece.id;
+              piece.classList.add('is-selected');
+              UI.announceFeedback(dom.m3.feedback, `Bloque "${piece.dataset.value}" seleccionado. Elige su posición en la oración.`);
+            } else {
+              UI.clearFeedback(dom.m3.feedback);
+            }
+          };
+
+          piece.addEventListener('click', handleActivate);
+          piece.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleActivate(e); }
+          });
+        },
+
+        attachSlotEvents(slot) {
+          slot.addEventListener('dragover', (e) => {
+            if (state.m3.isCompleted) return;
+            e.preventDefault();
+            slot.classList.add('is-dragover');
+          });
+          slot.addEventListener('dragleave', () => slot.classList.remove('is-dragover'));
+          slot.addEventListener('drop', (e) => {
+            e.preventDefault();
+            slot.classList.remove('is-dragover');
+            if (state.m3.isCompleted) return;
+            const pieceId = e.dataTransfer.getData('text/plain') || state.m3.draggedPieceId;
+            const piece = document.getElementById(pieceId);
+            if (piece && piece.id.startsWith('m3-')) this.placePieceInSlot(piece, slot);
+          });
+
+          const handleSlotActivate = () => {
+            if (state.m3.isCompleted) return;
+            if (state.m3.selectedPieceId) {
+              const piece = document.getElementById(state.m3.selectedPieceId);
+              if (piece) { this.placePieceInSlot(piece, slot); this.clearSelection(); }
+            }
+          };
+          slot.addEventListener('click', handleSlotActivate);
+          slot.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleSlotActivate(); }
+          });
+        },
+
+        bindBankEvents() {
+          dom.m3.bank.addEventListener('dragover', (e) => { if (!state.m3.isCompleted) e.preventDefault(); });
+          dom.m3.bank.addEventListener('drop', (e) => {
+            e.preventDefault();
+            if (state.m3.isCompleted) return;
+            const pieceId = e.dataTransfer.getData('text/plain') || state.m3.draggedPieceId;
+            const piece = document.getElementById(pieceId);
+            if (piece && piece.id.startsWith('m3-') && piece.parentElement.classList.contains('drop-slot')) {
+              this.returnPieceToBank(piece);
+            }
+          });
+        },
+
+        placePieceInSlot(piece, slot) {
+          const existingPiece = slot.querySelector('.draggable-piece');
+          if (existingPiece) this.returnPieceToBank(existingPiece);
+
+          const previousParent = piece.parentElement;
+          if (previousParent && previousParent.classList.contains('drop-slot')) {
+            this.resetSlotAppearance(previousParent);
+          }
+
+          slot.innerHTML = '';
+          slot.appendChild(piece);
+          slot.classList.add('is-occupied');
+          slot.classList.remove('is-incorrect');
+          slot.setAttribute('aria-label', `${slot.dataset.roleLabel}: ${piece.dataset.value}`);
+
+          SoundFX.playDrop();
+          const slots = Array.from(dom.m3.dropzones.querySelectorAll('.drop-slot'));
+          if (slots.every(s => s.querySelector('.draggable-piece') !== null)) {
+            this.validateSentence(slots);
+          }
+        },
+
+        returnPieceToBank(piece) {
+          const parentSlot = piece.parentElement;
+          dom.m3.bank.appendChild(piece);
+          if (parentSlot && parentSlot.classList.contains('drop-slot')) {
+            this.resetSlotAppearance(parentSlot);
+          }
+          dom.m3.dropzones.querySelectorAll('.drop-slot').forEach(s => s.classList.remove('is-incorrect'));
+          UI.clearFeedback(dom.m3.feedback);
+        },
+
+        resetSlotAppearance(slot) {
+          const roleName = slot.dataset.roleLabel;
+          slot.classList.remove('is-occupied', 'is-correct', 'is-incorrect');
+          slot.innerHTML = `<span class="slot-role-label">${roleName}</span><span>?</span>`;
+          slot.setAttribute('aria-label', `Casilla ${Number(slot.dataset.slotIndex) + 1}: ${roleName}, vacía`);
+        },
+
+        clearSelection() {
+          state.m3.selectedPieceId = null;
+          dom.m3.bank.querySelectorAll('.draggable-piece').forEach(p => p.classList.remove('is-selected'));
+        },
+
+        validateSentence(slots) {
+          const exercise = EXERCISES_MODULE_3[state.m3.index];
+          const formedSentence = slots.map(s => s.querySelector('.draggable-piece').dataset.value).join(' ');
+
+          if (formedSentence === exercise.sentence) {
+            state.m3.isCompleted = true;
+            SoundFX.playSuccess();
+            RewardsManager.awardExercise(`m3_${state.m3.index}`, 1);
+
+            slots.forEach(slot => {
+              slot.classList.add('is-correct');
+              const piece = slot.querySelector('.draggable-piece');
+              piece.draggable = false;
+              piece.classList.add('is-locked');
+            });
+
+            if (state.m3.index < EXERCISES_MODULE_3.length - 1) {
+              UI.announceFeedback(dom.m3.feedback, `¡Muy bien! "${exercise.sentence}" (+1 ⭐)`, 'success');
+              dom.m3.nextBtn.hidden = false;
+              dom.m3.nextBtn.focus();
+            } else {
+              RewardsManager.unlockBadge('badge_m3');
+              UI.announceFeedback(dom.m3.feedback, `¡Excelente! Completaste el Módulo 3 y desbloqueaste Arquitecto de Oraciones.`, 'success');
+            }
+          } else {
+            SoundFX.playError();
+            slots.forEach(slot => slot.classList.add('is-incorrect'));
+            UI.announceFeedback(
+              dom.m3.feedback,
+              `Formaste: "${formedSentence}". Verifica el orden Sujeto + Verbo + Complemento e inténtalo de nuevo.`,
+              'error'
+            );
+          }
+        }
+      };
+
+      // 10. MOTOR MÓDULO 4: REPASO GENERAL INTEGRADOR
+      const ReviewEngine = {
+        setup() {
+          this.bindBankEvents();
+          this.startNewSession();
+        },
+
+        startNewSession() {
+          // Seleccionar 2 retos aleatorios de cada módulo para formar 6 ejercicios mixtos
+          const pickRandom = (arr, count) => [...arr].sort(() => Math.random() - 0.5).slice(0, count);
+
+          const m1Items = pickRandom(EXERCISES_MODULE_1, 2).map(data => ({ category: 'syllables', data }));
+          const m2Items = pickRandom(EXERCISES_MODULE_2, 2).map(data => ({ category: 'words', data }));
+          const m3Items = pickRandom(EXERCISES_MODULE_3, 2).map(data => ({ category: 'sentences', data }));
+
+          state.m4.queue = [...m1Items, ...m2Items, ...m3Items].sort(() => Math.random() - 0.5);
+          state.m4.index = 0;
+          this.loadChallenge(0);
+        },
+
+        loadChallenge(index) {
+          const item = state.m4.queue[index];
+          state.m4.isCompleted = false;
+          state.m4.draggedPieceId = null;
+          state.m4.selectedPieceId = null;
+
+          UI.clearFeedback(dom.m4.feedback);
+          dom.m4.nextBtn.hidden = true;
+          dom.m4.summary.hidden = true;
+          dom.m4.stimulus.hidden = false;
+          dom.m4.progress.textContent = `Reto ${index + 1} de ${state.m4.queue.length}`;
+
+          // Limpiar contenedores previos
+          dom.m4.dropzones.innerHTML = '';
+          dom.m4.bank.innerHTML = '';
+          dom.m4.options.innerHTML = '';
+          dom.m4.dropzones.hidden = true;
+          dom.m4.bank.hidden = true;
+          dom.m4.options.hidden = true;
+
+          if (item.category === 'syllables') {
+            this.renderSyllableChallenge(item.data, index);
+          } else if (item.category === 'words') {
+            this.renderWordChallenge(item.data);
+          } else if (item.category === 'sentences') {
+            this.renderSentenceChallenge(item.data, index);
+          }
+        },
+
+        renderSyllableChallenge(exercise, index) {
+          dom.m4.instruction.textContent = 'Reto de Sílabas: Ordena las sílabas para formar la palabra.';
+          dom.m4.stimulus.innerHTML = `
+            <span class="activity-type-tag">Repaso • Sílabas</span>
+            <span class="stimulus-emoji" aria-hidden="true">${exercise.emoji}</span>
+            <p class="stimulus-hint">${exercise.hint}</p>
+          `;
+
+          dom.m4.dropzones.hidden = false;
+          dom.m4.bank.hidden = false;
+
+          exercise.syllables.forEach((_, slotIdx) => {
+            const slot = document.createElement('div');
+            slot.className = 'drop-slot';
+            slot.dataset.slotIndex = slotIdx;
+            slot.setAttribute('tabindex', '0');
+            slot.setAttribute('role', 'button');
+            slot.setAttribute('aria-label', `Casilla ${slotIdx + 1} vacía`);
+            slot.textContent = '?';
+            this.attachDragSlotEvents(slot, 'syllables', exercise);
+            dom.m4.dropzones.appendChild(slot);
+          });
+
+          UI.shuffleDistinct(exercise.syllables).forEach((syllable, idx) => {
+            const piece = document.createElement('div');
+            piece.id = `m4-piece-${index}-${idx}`;
+            piece.className = 'draggable-piece';
+            piece.draggable = true;
+            piece.dataset.value = syllable;
+            piece.setAttribute('tabindex', '0');
+            piece.setAttribute('role', 'button');
+            piece.setAttribute('aria-label', `Sílaba ${syllable}`);
+            piece.textContent = syllable;
+            this.attachDragPieceEvents(piece);
+            dom.m4.bank.appendChild(piece);
+          });
+        },
+
+        renderWordChallenge(exercise) {
+          dom.m4.instruction.textContent = `Reto de Palabras: ${exercise.instruction}`;
+          dom.m4.options.hidden = false;
+
+          if (exercise.type === 'fill-letter') {
+            dom.m4.stimulus.innerHTML = `
+              <span class="activity-type-tag">Repaso • ${exercise.tag}</span>
+              <span class="stimulus-emoji" aria-hidden="true">${exercise.emoji}</span>
+              <p class="word-prompt-display">
+                ${exercise.before}<span id="m4-blank-slot" class="missing-blank">_</span>${exercise.after}
+              </p>
+            `;
+          } else {
+            dom.m4.stimulus.innerHTML = `
+              <span class="activity-type-tag">Repaso • ${exercise.tag}</span>
+              <span class="stimulus-emoji" aria-hidden="true">${exercise.emoji}</span>
+              <p class="stimulus-hint">${exercise.hint}</p>
+            `;
+          }
+
+          exercise.options.forEach(optionText => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'option-card-btn';
+            btn.textContent = optionText;
+            btn.addEventListener('click', () => {
+              if (state.m4.isCompleted) return;
+              if (optionText === exercise.answer) {
+                state.m4.isCompleted = true;
+                SoundFX.playSuccess();
+                if (exercise.type === 'fill-letter') {
+                  const blankEl = document.getElementById('m4-blank-slot');
+                  if (blankEl) {
+                    blankEl.textContent = optionText;
+                    blankEl.classList.add('is-filled-correct');
+                  }
+                }
+                dom.m4.options.querySelectorAll('.option-card-btn').forEach(b => {
+                  b.disabled = true;
+                  if (b === btn) b.classList.add('is-correct');
+                });
+                this.completeChallengeStep(exercise.explanation);
+              } else {
+                SoundFX.playError();
+                btn.classList.remove('is-incorrect');
+                void btn.offsetWidth;
+                btn.classList.add('is-incorrect');
+                UI.announceFeedback(dom.m4.feedback, `"${optionText}" no es correcto. Inténtalo de nuevo.`, 'error');
+              }
+            });
+            dom.m4.options.appendChild(btn);
+          });
+        },
+
+        renderSentenceChallenge(exercise, index) {
+          dom.m4.instruction.textContent = 'Reto de Oraciones: Ordena Sujeto + Verbo + Complemento.';
+          dom.m4.stimulus.innerHTML = `
+            <span class="activity-type-tag">Repaso • Oraciones</span>
+            <span class="stimulus-emoji" aria-hidden="true">${exercise.emoji}</span>
+            <p class="stimulus-hint">${exercise.context}</p>
+          `;
+
+          dom.m4.dropzones.hidden = false;
+          dom.m4.bank.hidden = false;
+
+          exercise.tokens.forEach((_, slotIdx) => {
+            const roleName = exercise.roles[slotIdx] || `Parte ${slotIdx + 1}`;
+            const slot = document.createElement('div');
+            slot.className = 'drop-slot is-word-slot';
+            slot.dataset.slotIndex = slotIdx;
+            slot.dataset.roleLabel = roleName;
+            slot.setAttribute('tabindex', '0');
+            slot.setAttribute('role', 'button');
+            slot.setAttribute('aria-label', `Casilla ${slotIdx + 1}: ${roleName}, vacía`);
+            slot.innerHTML = `<span class="slot-role-label">${roleName}</span><span>?</span>`;
+            this.attachDragSlotEvents(slot, 'sentences', exercise);
+            dom.m4.dropzones.appendChild(slot);
+          });
+
+          UI.shuffleDistinct(exercise.tokens).forEach((tokenText, idx) => {
+            const piece = document.createElement('div');
+            piece.id = `m4-piece-${index}-${idx}`;
+            piece.className = 'draggable-piece is-word-piece';
+            piece.draggable = true;
+            piece.dataset.value = tokenText;
+            piece.setAttribute('tabindex', '0');
+            piece.setAttribute('role', 'button');
+            piece.setAttribute('aria-label', `Bloque: ${tokenText}`);
+            piece.textContent = tokenText;
+            this.attachDragPieceEvents(piece);
+            dom.m4.bank.appendChild(piece);
+          });
+        },
+
+        attachDragPieceEvents(piece) {
+          piece.addEventListener('dragstart', (e) => {
+            if (state.m4.isCompleted) { e.preventDefault(); return; }
+            state.m4.draggedPieceId = piece.id;
+            piece.classList.add('is-dragging');
+            e.dataTransfer.setData('text/plain', piece.id);
+          });
+          piece.addEventListener('dragend', () => {
+            piece.classList.remove('is-dragging');
+            state.m4.draggedPieceId = null;
+          });
+          const handleActivate = (e) => {
+            e.stopPropagation();
+            if (state.m4.isCompleted) return;
+            if (piece.parentElement.classList.contains('drop-slot')) {
+              this.returnPieceToBank(piece);
+              return;
+            }
+            const wasSelected = state.m4.selectedPieceId === piece.id;
+            state.m4.selectedPieceId = null;
+            dom.m4.bank.querySelectorAll('.draggable-piece').forEach(p => p.classList.remove('is-selected'));
+            if (!wasSelected) {
+              state.m4.selectedPieceId = piece.id;
+              piece.classList.add('is-selected');
+              UI.announceFeedback(dom.m4.feedback, `"${piece.dataset.value}" seleccionado. Elige una casilla.`);
+            } else {
+              UI.clearFeedback(dom.m4.feedback);
+            }
+          };
+          piece.addEventListener('click', handleActivate);
+          piece.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleActivate(e); }
+          });
+        },
+
+        attachDragSlotEvents(slot, mode, exercise) {
+          slot.addEventListener('dragover', (e) => {
+            if (!state.m4.isCompleted) { e.preventDefault(); slot.classList.add('is-dragover'); }
+          });
+          slot.addEventListener('dragleave', () => slot.classList.remove('is-dragover'));
+          slot.addEventListener('drop', (e) => {
+            e.preventDefault();
+            slot.classList.remove('is-dragover');
+            if (state.m4.isCompleted) return;
+            const pieceId = e.dataTransfer.getData('text/plain') || state.m4.draggedPieceId;
+            const piece = document.getElementById(pieceId);
+            if (piece && piece.id.startsWith('m4-')) this.placePiece(piece, slot, mode, exercise);
+          });
+          const handleSlotActivate = () => {
+            if (state.m4.isCompleted || !state.m4.selectedPieceId) return;
+            const piece = document.getElementById(state.m4.selectedPieceId);
+            if (piece) {
+              state.m4.selectedPieceId = null;
+              dom.m4.bank.querySelectorAll('.draggable-piece').forEach(p => p.classList.remove('is-selected'));
+              this.placePiece(piece, slot, mode, exercise);
+            }
+          };
+          slot.addEventListener('click', handleSlotActivate);
+          slot.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleSlotActivate(); }
+          });
+        },
+
+        bindBankEvents() {
+          dom.m4.bank.addEventListener('dragover', (e) => { if (!state.m4.isCompleted) e.preventDefault(); });
+          dom.m4.bank.addEventListener('drop', (e) => {
+            e.preventDefault();
+            if (state.m4.isCompleted) return;
+            const pieceId = e.dataTransfer.getData('text/plain') || state.m4.draggedPieceId;
+            const piece = document.getElementById(pieceId);
+            if (piece && piece.id.startsWith('m4-') && piece.parentElement.classList.contains('drop-slot')) {
+              this.returnPieceToBank(piece);
+            }
+          });
+        },
+
+        placePiece(piece, slot, mode, exercise) {
+          const existing = slot.querySelector('.draggable-piece');
+          if (existing) this.returnPieceToBank(existing);
+
+          const prevParent = piece.parentElement;
+          if (prevParent && prevParent.classList.contains('drop-slot')) {
+            this.resetSlot(prevParent);
+          }
+
+          slot.innerHTML = '';
+          slot.appendChild(piece);
+          slot.classList.add('is-occupied');
+          slot.classList.remove('is-incorrect');
+          SoundFX.playDrop();
+
+          const slots = Array.from(dom.m4.dropzones.querySelectorAll('.drop-slot'));
+          if (slots.every(s => s.querySelector('.draggable-piece') !== null)) {
+            const values = slots.map(s => s.querySelector('.draggable-piece').dataset.value);
+            const isValid = mode === 'syllables'
+              ? values.join('') === exercise.word
+              : values.join(' ') === exercise.sentence;
+
+            if (isValid) {
+              state.m4.isCompleted = true;
+              SoundFX.playSuccess();
+              slots.forEach(s => {
+                s.classList.add('is-correct');
+                const p = s.querySelector('.draggable-piece');
+                p.draggable = false;
+                p.classList.add('is-locked');
+              });
+              const msg = mode === 'syllables'
+                ? `¡Excelente! Formaste "${exercise.word}".`
+                : `¡Muy bien! "${exercise.sentence}"`;
+              this.completeChallengeStep(msg);
+            } else {
+              SoundFX.playError();
+              slots.forEach(s => s.classList.add('is-incorrect'));
+              UI.announceFeedback(dom.m4.feedback, 'El orden aún no es correcto. Revisa las fichas e inténtalo de nuevo.', 'error');
+            }
+          }
+        },
+
+        returnPieceToBank(piece) {
+          const parentSlot = piece.parentElement;
+          dom.m4.bank.appendChild(piece);
+          if (parentSlot && parentSlot.classList.contains('drop-slot')) {
+            this.resetSlot(parentSlot);
+          }
+          dom.m4.dropzones.querySelectorAll('.drop-slot').forEach(s => s.classList.remove('is-incorrect'));
+          UI.clearFeedback(dom.m4.feedback);
+        },
+
+        resetSlot(slot) {
+          slot.classList.remove('is-occupied', 'is-correct', 'is-incorrect');
+          if (slot.dataset.roleLabel) {
+            slot.innerHTML = `<span class="slot-role-label">${slot.dataset.roleLabel}</span><span>?</span>`;
+          } else {
+            slot.textContent = '?';
+          }
+        },
+
+        completeChallengeStep(message) {
+          RewardsManager.awardExercise(`m4_item_${Date.now()}`, 2);
+          if (state.m4.index < state.m4.queue.length - 1) {
+            UI.announceFeedback(dom.m4.feedback, `${message} (+2 ⭐)`, 'success');
+            dom.m4.nextBtn.hidden = false;
+            dom.m4.nextBtn.focus();
+          } else {
+            RewardsManager.awardExercise('m4_completed', 3);
+            RewardsManager.unlockBadge('badge_graduate');
+            this.showFinalSummary();
+          }
+        },
+
+        showFinalSummary() {
+          dom.m4.stimulus.hidden = true;
+          dom.m4.dropzones.hidden = true;
+          dom.m4.bank.hidden = true;
+          dom.m4.options.hidden = true;
+          dom.m4.summary.hidden = false;
+
+          dom.m4.summary.innerHTML = `
+            <span class="summary-trophy" aria-hidden="true">🎓</span>
+            <h2 style="font-size: 1.8rem; margin-bottom: 0.5rem;">¡Repaso General Completado!</h2>
+            <p style="margin-bottom: 1rem;">
+              Has demostrado dominio en sílabas, ortografía y construcción de oraciones.
+            </p>
+            <p style="font-weight: 800; font-size: 1.3rem; color: var(--gold-text);">
+              Total acumulado: ⭐ ${state.rewards.stars} estrellas • 🏆 ${state.rewards.unlockedBadges.length}/4 insignias
+            </p>
+          `;
+          UI.announceFeedback(dom.m4.feedback, '¡Felicidades! Completaste el Repaso General Integrador.', 'success');
+        }
+      };
+
+      // 11. GESTOR DE MÓDULOS Y NAVEGACIÓN FLUIDA
+      const Modules = {
+        1: {
+          container: dom.m1.container,
+          initialized: false,
+          init() { DragAndDropEngine.setup(); this.initialized = true; },
+          reset() { DragAndDropEngine.loadExercise(state.m1.index); },
+          next() {
+            if (state.m1.index < EXERCISES_MODULE_1.length - 1) {
+              state.m1.index++;
+              DragAndDropEngine.loadExercise(state.m1.index);
+            }
+          }
+        },
+        2: {
+          container: dom.m2.container,
+          initialized: false,
+          init() { WordModuleEngine.loadExercise(state.m2.index); this.initialized = true; },
+          reset() { WordModuleEngine.loadExercise(state.m2.index); },
+          next() {
+            if (state.m2.index < EXERCISES_MODULE_2.length - 1) {
+              state.m2.index++;
+              WordModuleEngine.loadExercise(state.m2.index);
+            }
+          }
+        },
+        3: {
+          container: dom.m3.container,
+          initialized: false,
+          init() { SentenceBuilderEngine.setup(); this.initialized = true; },
+          reset() { SentenceBuilderEngine.loadExercise(state.m3.index); },
+          next() {
+            if (state.m3.index < EXERCISES_MODULE_3.length - 1) {
+              state.m3.index++;
+              SentenceBuilderEngine.loadExercise(state.m3.index);
+            }
+          }
+        },
+        4: {
+          container: dom.m4.container,
+          initialized: false,
+          init() { ReviewEngine.setup(); this.initialized = true; },
+          reset() { ReviewEngine.startNewSession(); },
+          next() {
+            if (state.m4.index < state.m4.queue.length - 1) {
+              state.m4.index++;
+              ReviewEngine.loadChallenge(state.m4.index);
+            }
+          }
+        }
+      };
+
+      function switchModule(moduleId) {
+        const targetId = Number(moduleId);
+        if (!Modules[targetId] || targetId === state.currentModule) return;
+
+        Modules[state.currentModule].container.hidden = true;
+        Modules[targetId].container.hidden = false;
+        state.currentModule = targetId;
+
+        dom.navButtons.forEach((btn) => {
+          if (Number(btn.dataset.module) === targetId) {
+            btn.setAttribute('aria-current', 'page');
+          } else {
+            btn.removeAttribute('aria-current');
+          }
+        });
+
+        if (!Modules[targetId].initialized) {
+          Modules[targetId].init();
+        }
+
+        // Enfocar el encabezado del módulo activo para lectores de pantalla
+        const heading = Modules[targetId].container.querySelector('h1');
+        if (heading) {
+          heading.setAttribute('tabindex', '-1');
+          heading.focus();
+        }
+      }
+
+      // 12. INICIALIZACIÓN GENERAL
+      function init() {
+        RewardsManager.load();
+
+        // Alternar panel de insignias
+        dom.hud.toggleBadgesBtn.addEventListener('click', () => {
+          const isOpen = !dom.hud.badgesPanel.hidden;
+          dom.hud.badgesPanel.hidden = isOpen;
+          dom.hud.toggleBadgesBtn.setAttribute('aria-expanded', String(!isOpen));
+        });
+
+        // Reiniciar progreso almacenado
+        dom.hud.resetAllBtn.addEventListener('click', () => {
+          RewardsManager.resetAll();
+        });
+
+        // Navegación entre módulos
+        dom.navButtons.forEach((btn) => {
+          btn.addEventListener('click', () => switchModule(btn.dataset.module));
+        });
+
+        // Controles individuales por módulo
+        dom.m1.resetBtn.addEventListener('click', () => Modules[1].reset());
+        dom.m1.nextBtn.addEventListener('click', () => Modules[1].next());
+
+        dom.m2.resetBtn.addEventListener('click', () => Modules[2].reset());
+        dom.m2.nextBtn.addEventListener('click', () => Modules[2].next());
+
+        dom.m3.resetBtn.addEventListener('click', () => Modules[3].reset());
+        dom.m3.nextBtn.addEventListener('click', () => Modules[3].next());
+
+        dom.m4.resetBtn.addEventListener('click', () => Modules[4].reset());
+        dom.m4.nextBtn.addEventListener('click', () => Modules[4].next());
+
+        // Iniciar en Módulo 1
+        Modules[1].init();
+      }
+
+      return { init, state, switchModule, Modules, RewardsManager };
+    })();
+
+    document.addEventListener('DOMContentLoaded', LectoApp.init);
+  </script>
+</body>
+</html>
+    <script src="/script.js"></script>
+  </body>
+
+</html>
